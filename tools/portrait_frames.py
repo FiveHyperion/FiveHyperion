@@ -2,10 +2,12 @@
 
 Only the ASCII frames go into the repo, never the photos.
 
-    python tools/portrait_frames.py "C:/Users/<you>/Pictures/Camera Roll" 6,4,5,7
+    python tools/portrait_frames.py "C:/Users/<you>/Pictures/Camera Roll" 6,4,5,7 6,4,7
 
-The numbers pick photos (sorted by file name) from turned right, over front,
-to turned left. They play back and forth with cross-faded frames in between.
+The first numbers pick photos (sorted by file name) from turned right, over
+front, to turned left. They play back and forth with cross-faded frames in
+between. The head turns quickly and rests on the poses of the second list
+(here right, front, left); the others are passed through.
 Needs Pillow; update_profile.py itself stays stdlib only.
 """
 import glob
@@ -20,8 +22,9 @@ FONT, LINE = 8.2, 10      # px in the card; a character is ~4.5 px wide
 CROP_H = 430              # px of the 1920x1080 photo, from just above the hair
 CROP_W = round(CROP_H * COLS / (ROWS * LINE / (FONT * 0.55)))
 TOP = 25
-HOLD, BLEND = 3, 3        # frames per pose, cross-faded frames between poses
-FRAME_S = 0.25            # seconds per frame (one loop ~9 s)
+BLEND = 3                 # cross-faded frames between two poses
+MOVE_S = 0.12             # seconds per frame while turning
+PAUSE_S = 1.5             # seconds the head rests on a pause pose
 # light to dense; 70 steps tell skin, shadows, brows and glasses apart
 RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 
@@ -55,17 +58,20 @@ def pose(path):
     return g.resize((COLS, ROWS), Image.LANCZOS), m.resize((COLS, ROWS), Image.BILINEAR)
 
 
-def main(photo_dir, order):
+def main(photo_dir, order, pauses):
     files = sorted(glob.glob(os.path.join(photo_dir, "*.jpg")))
     keys = {k: pose(files[k]) for k in order}
     vals = sorted(v for g, m in keys.values() for v, mv in zip(g.tobytes(), m.tobytes()) if mv > 127)
     lo, hi = vals[int(len(vals) * 0.03)], vals[int(len(vals) * 0.97)]
 
     path = order + order[-2:0:-1]  # ping-pong
-    seq = []
+    seq, durations = [], []
     for i, k in enumerate(path):
         nxt = path[(i + 1) % len(path)]
-        seq += [(k, k, 0.0)] * HOLD + [(k, nxt, (j + 1) / (BLEND + 1)) for j in range(BLEND)]
+        seq.append((k, k, 0.0))
+        durations.append(PAUSE_S if k in pauses else MOVE_S)
+        seq += [(k, nxt, (j + 1) / (BLEND + 1)) for j in range(BLEND)]
+        durations += [MOVE_S] * BLEND
 
     def frame(a, b, t, light):
         g = Image.blend(keys[a][0], keys[b][0], t)
@@ -82,14 +88,16 @@ def main(photo_dir, order):
             lines.append(line.rstrip())
         return lines
 
-    out = {"frame_s": FRAME_S, "font": FONT, "line": LINE,
+    out = {"durations": durations, "font": FONT, "line": LINE,
            "dark": [frame(a, b, t, False) for a, b, t in seq],
            "light": [frame(a, b, t, True) for a, b, t in seq]}
     target = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "art_frames.json")
     with open(target, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    print(f"{len(seq)} frames, {len(seq) * FRAME_S:.1f}s loop -> art_frames.json")
+    print(f"{len(seq)} frames, {sum(durations):.1f}s loop -> art_frames.json")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], [int(x) for x in sys.argv[2].split(",")])
+    order = [int(x) for x in sys.argv[2].split(",")]
+    pauses = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else [order[0], order[-1]]
+    main(sys.argv[1], order, set(pauses))
