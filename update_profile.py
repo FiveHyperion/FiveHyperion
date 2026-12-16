@@ -205,17 +205,23 @@ WIDTH, HEIGHT = 860, 560
 
 
 def portrait(mode, p):
+    """One <g> per frame; each is visible for its own duration within the loop."""
     with open(FRAMES_FILE, encoding="utf-8") as f:
         fr = json.load(f)
-    frames, step = fr[mode], fr["frame_s"]
-    n = len(frames)
-    out = ["<style>.f{opacity:0;animation:turn %.2fs steps(1,end) infinite}"
-           "@keyframes turn{0%%{opacity:1}%.4f%%{opacity:0}100%%{opacity:0}}</style>" % (n * step, 100 / n)]
-    for k, lines in enumerate(frames):
-        out.append(f'<g class="f" style="animation-delay:{k * step:.2f}s" font-size="{fr["font"]}px" fill="{p["art"]}">')
+    frames, durations = fr[mode], fr["durations"]
+    period = sum(durations)
+    rules = {d: f"a{i}" for i, d in enumerate(sorted(set(durations)))}  # one keyframe rule per duration
+    css = "".join(f"@keyframes {name}{{0%{{opacity:1}}{d / period * 100:.4f}%{{opacity:0}}100%{{opacity:0}}}}"
+                  f".{name}{{animation-name:{name}}}" for d, name in rules.items())
+    out = [f"<style>.f{{opacity:0;animation:{period:.2f}s steps(1,end) infinite}}{css}</style>"]
+    start = 0.0
+    for lines, d in zip(frames, durations):
+        out.append(f'<g class="f {rules[d]}" style="animation-delay:{start:.2f}s" '
+                   f'font-size="{fr["font"]}px" fill="{p["art"]}">')
         out += [f'<text x="22" y="{36 + i * fr["line"]}" xml:space="preserve">{html.escape(line)}</text>'
                 for i, line in enumerate(lines) if line]
         out.append("</g>")
+        start += d
     return "\n".join(out)
 
 
