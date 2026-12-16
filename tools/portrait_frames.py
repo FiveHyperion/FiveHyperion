@@ -21,7 +21,7 @@ CROP_H = 430              # px of the 1920x1080 photo, from just above the hair
 CROP_W = round(CROP_H * COLS / (ROWS * LINE / (FONT * 0.55)))
 TOP = 25
 HOLD, BLEND = 3, 3        # frames per pose, cross-faded frames between poses
-FRAME_S = 0.12            # seconds per frame
+FRAME_S = 0.25            # seconds per frame (one loop ~9 s)
 # light to dense; 70 steps tell skin, shadows, brows and glasses apart
 RAMP = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
 
