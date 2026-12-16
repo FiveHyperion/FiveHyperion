@@ -171,11 +171,20 @@ query($owner: String!, $name: String!, $id: ID!, $cursor: String) {
       history(first: 100, author: {id: $id}, after: $cursor) {
         totalCount
         pageInfo { hasNextPage endCursor }
-        nodes { additions deletions }
+        nodes { additions deletions parents { totalCount } }
       }
     } } }
   }
 }"""
+
+# Lines of Code leave out code that was not written by hand:
+# merge commits repeat the diff of the PR they merge, and a single commit
+# above this many added lines is an import (SDL3, cppreference, old projects)
+MAX_COMMIT_ADD = 20_000
+
+
+def counts(n):
+    return n["parents"]["totalCount"] <= 1 and n["additions"] <= MAX_COMMIT_ADD
 
 
 def walk(repo_names, user_id):
@@ -193,8 +202,8 @@ def walk(repo_names, user_id):
                 h = ref["target"]["history"]
                 if cursor is None:
                     commits += h["totalCount"]
-                add += sum(n["additions"] for n in h["nodes"])
-                rem += sum(n["deletions"] for n in h["nodes"])
+                add += sum(n["additions"] for n in h["nodes"] if counts(n))
+                rem += sum(n["deletions"] for n in h["nodes"] if counts(n))
                 if not h["pageInfo"]["hasNextPage"]:
                     break
                 cursor = h["pageInfo"]["endCursor"]
