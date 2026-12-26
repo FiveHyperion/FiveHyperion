@@ -1,16 +1,16 @@
 # FiveHyperion - Profil-Repo
 
-Letzte Aktualisierung: 2026-12-19 22:01
+Letzte Aktualisierung: 2026-12-26 04:00
 
 Das oeffentliche Repo hinter meinem GitHub-Profil. `README.md` im
-Wurzelordner ist die Profilkarte selbst und bleibt so; diese Seite erklaert,
+Wurzelordner ist die Profilkarte selbst mit dem Link auf meine Webseite; diese Seite erklaert,
 wie die Karte entsteht. Regeln: [`../RULES.md`](../RULES.md).
 
 ## Aufbau
 
 | Datei | Zweck |
 |---|---|
-| `README.md` | zeigt `dark_mode.svg` oder `light_mode.svg`, je nach Farbschema |
+| `README.md` | zeigt `dark_mode.svg` oder `light_mode.svg`, je nach Farbschema, und verlinkt https://fivehyperion.github.io/ |
 | `update_profile.py` | holt die Zahlen per GraphQL und schreibt beide Karten; nur Standardbibliothek |
 | `dark_mode.svg`, `light_mode.svg` | die Karten; erzeugt, nie von Hand bearbeitet |
 | `art_frames.json` | ASCII-Frames des drehenden Portraets, je Farbschema, mit Dauer je Frame |

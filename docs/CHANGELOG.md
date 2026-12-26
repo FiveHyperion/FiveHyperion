@@ -1,12 +1,20 @@
 # CHANGELOG - FiveHyperion
 
-Letzte Aktualisierung: 2026-12-19 22:01
+Letzte Aktualisierung: 2026-12-26 04:00
 
 Aenderungshistorie, neueste oben. Die taeglichen Commits des Workflows
 ("chore: refresh profile stats") stehen hier nicht. Die Eintraege bis
 2026-12-16 sind aus der Git-Geschichte nachgetragen.
 
 ---
+
+## 2026-12-26 04:00 - Link auf meine Webseite
+
+- Was: die Karte in `README.md` ist anklickbar, darunter steht der Link auf
+  https://fivehyperion.github.io/; `docs/README.md` nachgezogen.
+- Warum: die Webseite ist online und soll vom Profil aus erreichbar sein.
+- Geprueft: Seite antwortet mit 200; `python -m py_compile` gruen; Karten
+  unveraendert.
 
 ## 2026-12-19 22:01 - Regeln, Doku, Vorlagen und Arbeitsplanung
 
