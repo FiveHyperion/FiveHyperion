@@ -1,6 +1,6 @@
 # FiveHyperion - Profil-Repo
 
-Letzte Aktualisierung: 2026-12-26 04:00
+Letzte Aktualisierung: 2026-12-30 01:31
 
 Das oeffentliche Repo hinter meinem GitHub-Profil. `README.md` im
 Wurzelordner ist die Profilkarte selbst mit dem Link auf meine Webseite; diese Seite erklaert,
@@ -15,6 +15,9 @@ wie die Karte entsteht. Regeln: [`../RULES.md`](../RULES.md).
 | `dark_mode.svg`, `light_mode.svg` | die Karten; erzeugt, nie von Hand bearbeitet |
 | `art_frames.json` | ASCII-Frames des drehenden Portraets, je Farbschema, mit Dauer je Frame |
 | `tools/portrait_frames.py` | erzeugt `art_frames.json` aus Fotos; braucht Pillow, laeuft nur lokal |
+| `wrapped/wrapped_2026.json` | Meilensteine und Zahlen fuer "2026 Wrapped"; von Hand freigegeben |
+| `wrapped/wrapped_2026_*.svg` | der Zeitstrahl und sein Knopf, je dunkel und hell; erzeugt, nie von Hand bearbeitet |
+| `tools/wrapped_2026.py` | erzeugt die vier Bilder aus der JSON-Datei; nur Standardbibliothek, laeuft nur lokal |
 | `.github/workflows/update.yml` | erneuert die Karten taeglich und committet sie auf `main` |
 
 ## Die Karte
@@ -30,6 +33,20 @@ wie die Karte entsteht. Regeln: [`../RULES.md`](../RULES.md).
 - Lines of Code lassen Merge-Commits und Commits mit mehr als 20000
   hinzugefuegten Zeilen aus (Importe).
 - "Uptime.GitHub" ist das Alter des Kontos.
+
+## 2026 Wrapped
+
+- Unter der Karte klappt ein Knopf (`<details>`) den Zeitstrahl auf: eine
+  drehende ASCII-Spirale von Juni bis Dezember, 12 Pixel je Tag. Der orange
+  Kern ist an jedem Tag so dick, wie es Commits gab.
+- Das `<a name>` um die Bilder ist noetig: ohne es legt GitHub einen Link auf
+  die Bilddatei, und der Klick oeffnet das Bild, statt aufzuklappen.
+- Stand der Zahlen: 2026-12-30, sie werden nicht taeglich erneuert. Commits,
+  Pull Requests und Issues zaehlen ueber alle eigenen Repos, auch private;
+  "Contributions" ist ihre Summe (3054 + 1530 geoeffnete Pull Requests +
+  6837 Issues). GitHub selbst zeigt weniger, weil private Beitraege im Profil
+  ausgeblendet sind.
+- Neu erzeugen: `python tools/wrapped_2026.py`
 
 ## Workflow
 
