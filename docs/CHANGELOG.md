@@ -1,12 +1,24 @@
 # CHANGELOG - FiveHyperion
 
-Letzte Aktualisierung: 2026-12-26 04:00
+Letzte Aktualisierung: 2026-12-30 01:31
 
 Aenderungshistorie, neueste oben. Die taeglichen Commits des Workflows
 ("chore: refresh profile stats") stehen hier nicht. Die Eintraege bis
 2026-12-16 sind aus der Git-Geschichte nachgetragen.
 
 ---
+
+## 2026-12-30 01:31 - 2026 Wrapped unter der Karte
+
+- Was: ein Knopf unter der Karte klappt meinen Jahresrueckblick auf, eine
+  drehende ASCII-Spirale mit 21 Meilensteinen und den Zahlen des Jahres; neu
+  `tools/wrapped_2026.py` und `wrapped/`, `RULES.md` und `docs/README.md`
+  nachgezogen.
+- Warum: das Jahr 2026 soll auf dem Profil zu sehen sein, ohne private
+  Projekte beim Namen zu nennen.
+- Geprueft: Bilder hell und dunkel angesehen, in Edge rund 54 Bilder je
+  Sekunde; zweimal erzeugt, gleiche Dateien; keine privaten Projektnamen in
+  den Bildern.
 
 ## 2026-12-26 04:00 - Link auf meine Webseite
 

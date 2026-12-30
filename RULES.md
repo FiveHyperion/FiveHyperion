@@ -1,6 +1,6 @@
 # Regelwerk - FiveHyperion (RULES.md)
 
-Letzte Aktualisierung: 2026-12-19 22:01
+Letzte Aktualisierung: 2026-12-30 01:31
 Autor: FiveHyperion
 
 ---
@@ -28,6 +28,9 @@ noch in Commits noch in Issues.**
   `git config user.email`).
 - Was auf der Profilkarte steht, ist bewusst gewaehlt; neue Angaben ueber
   mich kommen nur nach ausdruecklicher Entscheidung dazu.
+- "2026 Wrapped" nennt nur Projekte beim Namen, die auf
+  https://fivehyperion.github.io/ stehen oder ein oeffentliches Repo haben;
+  alle anderen kommen ohne Projektnamen vor (entschieden am 2026-12-30).
 - Refactoring veraendert nur Struktur und Lesbarkeit, nie das Verhalten - es
   sei denn, eine Verhaltensaenderung ist ausdruecklich beauftragt.
 
@@ -62,6 +65,9 @@ noch in Commits noch in Issues.**
   eine der beiden Karten.
 - `tools/portrait_frames.py` erzeugt `art_frames.json` (die ASCII-Frames des
   Portraets) lokal aus Fotos; `update_profile.py` liest nur diese Datei.
+- `tools/wrapped_2026.py` erzeugt lokal aus `wrapped/wrapped_2026.json` den
+  Zeitstrahl "2026 Wrapped" und seinen Knopf; `README.md` klappt ihn unter der
+  Karte auf. Der Workflow fasst ihn nicht an.
 - Details in [`docs/README.md`](docs/README.md).
 
 ---
@@ -81,7 +87,8 @@ noch in Commits noch in Issues.**
 ## 6. Verifikation
 
 - Es gibt keine Tests. Pruefung vor einem Merge:
-  `python -m py_compile update_profile.py tools/portrait_frames.py` und ein
+  `python -m py_compile update_profile.py tools/portrait_frames.py
+  tools/wrapped_2026.py` und ein
   lokaler Lauf von `update_profile.py` (siehe `docs/README.md`), danach die
   beiden SVGs ansehen.
 - Automatisch: der Workflow `.github/workflows/update.yml` laeuft taeglich;
@@ -97,8 +104,9 @@ noch in Commits noch in Issues.**
 
 ```
 RULES.md                 dieses Regelwerk
-README.md                die Profilkarte (zeigt GitHub auf dem Profil); bleibt so
+README.md                die Profilkarte und "2026 Wrapped" (zeigt GitHub auf dem Profil)
 LICENSE                  alle Rechte vorbehalten
+wrapped/                 Daten und Bilder fuer "2026 Wrapped"
 docs/
   README.md              Einstieg: Zweck, Aufbau, lokal laufen lassen
   CHANGELOG.md           Aenderungshistorie, neueste oben
@@ -169,6 +177,7 @@ docs/
 
 - `dark_mode.svg` und `light_mode.svg` werden erzeugt, nie von Hand
   bearbeitet - der naechste Lauf ueberschreibt sie.
+- `wrapped/wrapped_2026_*.svg` entstehen nur mit `tools/wrapped_2026.py`.
 - `art_frames.json` entsteht nur mit `tools/portrait_frames.py` - so bleibt
   nachvollziehbar, wie die Frames entstehen.
 - Die Karte zaehlt nur eigene Arbeit: Lines of Code ohne Merge-Commits und

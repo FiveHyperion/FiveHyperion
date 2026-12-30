@@ -6,4 +6,17 @@
 </picture>
 </a>
 
+<details>
+<summary><a name="wrapped-2026"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="wrapped/wrapped_2026_button_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="wrapped/wrapped_2026_button_light.svg">
+  <img alt="2026 Wrapped aufklappen" src="wrapped/wrapped_2026_button_dark.svg">
+</picture></a></summary>
+<a name="wrapped-2026-zeitstrahl"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="wrapped/wrapped_2026_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="wrapped/wrapped_2026_light.svg">
+  <img alt="2026 Wrapped: mein Jahr als ASCII-Spirale mit 21 Meilensteinen von Juni bis Dezember und 11.421 Contributions" src="wrapped/wrapped_2026_dark.svg">
+</picture></a>
+</details>
+
 **[fivehyperion.github.io](https://fivehyperion.github.io/)** - meine Webseite mit kleinen Spielen zum Ausprobieren
