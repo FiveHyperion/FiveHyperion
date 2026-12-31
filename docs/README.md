@@ -1,6 +1,6 @@
 # FiveHyperion - Profil-Repo
 
-Letzte Aktualisierung: 2026-12-30 01:31
+Letzte Aktualisierung: 2026-12-31 13:54
 
 Das oeffentliche Repo hinter meinem GitHub-Profil. `README.md` im
 Wurzelordner ist die Profilkarte selbst mit dem Link auf meine Webseite; diese Seite erklaert,
@@ -41,10 +41,12 @@ wie die Karte entsteht. Regeln: [`../RULES.md`](../RULES.md).
   Kern ist an jedem Tag so dick, wie es Commits gab.
 - Das `<a name>` um die Bilder ist noetig: ohne es legt GitHub einen Link auf
   die Bilddatei, und der Klick oeffnet das Bild, statt aufzuklappen.
-- Stand der Zahlen: 2026-12-30, sie werden nicht taeglich erneuert. Commits,
+- Gezeigt wird nur eine Auswahl der Projekte; das steht auf dem Knopf und
+  oben im Zeitstrahl.
+- Stand der Zahlen: 2026-12-31, sie werden nicht taeglich erneuert. Commits,
   Pull Requests und Issues zaehlen ueber alle eigenen Repos, auch private;
-  "Contributions" ist ihre Summe (3054 + 1530 geoeffnete Pull Requests +
-  6837 Issues). GitHub selbst zeigt weniger, weil private Beitraege im Profil
+  "Contributions" ist ihre Summe (3091 + 1554 geoeffnete Pull Requests +
+  6944 Issues). GitHub selbst zeigt weniger, weil private Beitraege im Profil
   ausgeblendet sind.
 - Neu erzeugen: `python tools/wrapped_2026.py`
 

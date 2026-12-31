@@ -34,7 +34,7 @@ DAY = 12                      # px per day
 RAMP = ".:-=+*#%@"
 MONTHS = {6: "Juni", 7: "Juli", 8: "August", 9: "September", 10: "Oktober", 11: "November", 12: "Dezember"}
 SHORT = {6: "Jun", 7: "Jul", 8: "Aug", 9: "Sep", 10: "Okt", 11: "Nov", 12: "Dez"}
-DAYS = {6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 30}
+DAYS = {6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
 LEFT, RIGHT = 22, 574         # text columns
 
 THEMES = {
@@ -388,7 +388,7 @@ def build(name):
     light = name == "light"
     o, defs = [], []
     # vertical plan
-    top = 400
+    top = 424
     sect = 92
     y, month_y, day_y = top, {}, {}
     for mo in MONTHS:
@@ -398,7 +398,7 @@ def build(name):
             day_y[(mo, d)] = y + (d - 0.5) * DAY
         y += DAYS[mo] * DAY
     base = y + 44
-    total = base + 372
+    total = base + 382
 
     # commits per day -> spindle radius
     per_day = {tuple(int(q) for q in k.split("-")): v for k, v in DATA["commits_je_tag"].items()}
@@ -476,6 +476,8 @@ def build(name):
              'Wrapped</text>' % (W // 2 + 6, t["title"]))
     o.append('<text x="%d" y="312" text-anchor="middle" font-size="14" fill="%s">%s</text>'
              % (W // 2, t["accent"], esc(DATA["name"])))
+    o.append('<text x="%d" y="342" text-anchor="middle" font-size="15" fill="%s">%s</text>'
+             % (W // 2, t["text"], esc("Nur eine Auswahl - nicht alle meine Projekte sind hier zu sehen")))
 
     # ---- coil, spindle, rings
     o.append('<g class="a">')
@@ -607,6 +609,8 @@ def build(name):
              % (W // 2 - 16, ly + 42, t["title"]))
     o.append('<text x="%d" y="%d" font-size="13" fill="%s">%s</text>'
              % (W // 2 - 16, ly + 63, t["muted"], esc("Commits, Pull Requests, Issues - mit privaten Repos")))
+    o.append('<text x="%d" y="%d" text-anchor="middle" font-size="13" fill="%s">Stand: 31. Dezember 2026</text>'
+             % (W // 2, ly + 94, t["muted"]))
     defs.append('<linearGradient id="hc"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
                 % (t["accent"], t["kat"]["ki"]))
 
@@ -633,7 +637,7 @@ BW, BH = 860, 116
 
 def button_bars(t):
     days, d, out = DATA["commits_je_tag"], date(2026, 6, 3), []
-    end = date(2026, 12, 30)
+    end = date(2026, 12, 31)
     n = (end - d).days + 1
     step = 380 / n
     top = max(days.values())
@@ -668,9 +672,9 @@ def button(name):
 <rect x="2" y="2" width="5" height="{BH - 4}" fill="url(#g)"/>
 <text x="30" y="58" font-size="44" font-weight="700" fill="url(#g)" textLength="104">2026</text>
 <text x="150" y="58" font-size="30" font-weight="700" fill="{t['text']}" letter-spacing="3" textLength="190">WRAPPED</text>
-<text x="31" y="89" font-size="14.5" fill="{t['mute']}">{len(DATA['meilensteine'])} Meilensteine, {commits} Commits</text>
+<text x="31" y="89" font-size="14.5" fill="{t['mute']}">Nur eine Auswahl meiner Projekte</text>
 <g fill="url(#gb)">{button_bars(t)}</g>
-<g font-size="12" fill="{t['mute']}"><text x="392" y="102">Juni</text><text x="772" y="102" text-anchor="end">Dezember</text></g>
+<g font-size="12" fill="{t['mute']}"><text x="392" y="102">Juni</text><text x="582" y="102" text-anchor="middle">{commits} Commits</text><text x="772" y="102" text-anchor="end">Dezember</text></g>
 <circle class="o" cx="816" cy="58" r="23" fill="none" stroke="url(#g)" stroke-width="2"/>
 <path class="v" d="M806 53l10 10 10-10" fill="none" stroke="{t['text']}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="s"><path d="M0 0h90l-50 {BH}h-90z" fill="url(#s)" transform="scale(2 1)"/></g>

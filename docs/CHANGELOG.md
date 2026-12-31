@@ -1,12 +1,22 @@
 # CHANGELOG - FiveHyperion
 
-Letzte Aktualisierung: 2026-12-30 01:31
+Letzte Aktualisierung: 2026-12-31 13:54
 
 Aenderungshistorie, neueste oben. Die taeglichen Commits des Workflows
 ("chore: refresh profile stats") stehen hier nicht. Die Eintraege bis
 2026-12-16 sind aus der Git-Geschichte nachgetragen.
 
 ---
+
+## 2026-12-31 13:54 - 2026 Wrapped: Hinweis auf die Auswahl, neue Zahlen
+
+- Was: auf dem Knopf und oben im Zeitstrahl steht, dass nur eine Auswahl
+  meiner Projekte zu sehen ist; alle Zahlen neu gezaehlt mit Stand
+  2026-12-31, der letzte Tag des Jahres ist als Tag ergaenzt.
+- Warum: niemand soll die 21 Meilensteine fuer alle Projekte halten, und das
+  Jahr ist zu Ende.
+- Geprueft: Bilder hell und dunkel angesehen; zweimal erzeugt, gleiche
+  Dateien; `python -m py_compile` gruen.
 
 ## 2026-12-30 01:31 - 2026 Wrapped unter der Karte
 
