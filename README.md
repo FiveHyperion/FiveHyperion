@@ -15,7 +15,7 @@
 <a name="wrapped-2026-zeitstrahl"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="wrapped/wrapped_2026_dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="wrapped/wrapped_2026_light.svg">
-  <img alt="2026 Wrapped: mein Jahr als ASCII-Spirale mit 21 Meilensteinen von Juni bis Dezember, nur eine Auswahl meiner Projekte, und 11.589 Contributions" src="wrapped/wrapped_2026_dark.svg">
+  <img alt="2026 Wrapped: mein Jahr als ASCII-Spirale mit 21 Meilensteinen von Juni bis Dezember, nur eine Auswahl meiner Projekte, und 11.734 Contributions" src="wrapped/wrapped_2026_dark.svg">
 </picture></a>
 </details>
 

@@ -242,8 +242,8 @@
 <text x="558" y="3918" font-size="15" fill="#c3cbd4" textLength="72">........</text>
 <text x="820" y="3918" font-size="15" text-anchor="end" fill="#1f2328">23. Okt, 116 Commits</text>
 <path d="M40 3946H820" stroke="#d0d7de"/>
-<text x="394" y="4002" font-size="40" font-weight="bold" text-anchor="end" fill="url(#hc)">11.589</text>
+<text x="394" y="4002" font-size="40" font-weight="bold" text-anchor="end" fill="url(#hc)">11.734</text>
 <text x="414" y="3988" font-size="19" font-weight="bold" fill="#1f2328">Contributions dieses Jahr</text>
-<text x="414" y="4009" font-size="13" fill="#57606a">Commits, Pull Requests, Issues - mit privaten Repos</text>
+<text x="414" y="4009" font-size="13" fill="#57606a">So z&#228;hlt GitHub - mit privaten Repos</text>
 <text x="430" y="4040" text-anchor="middle" font-size="13" fill="#57606a">Stand: 31. Dezember 2026</text>
 </svg>

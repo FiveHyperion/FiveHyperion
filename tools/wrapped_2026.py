@@ -608,7 +608,7 @@ def build(name):
     o.append('<text x="%d" y="%d" font-size="19" font-weight="bold" fill="%s">Contributions dieses Jahr</text>'
              % (W // 2 - 16, ly + 42, t["title"]))
     o.append('<text x="%d" y="%d" font-size="13" fill="%s">%s</text>'
-             % (W // 2 - 16, ly + 63, t["muted"], esc("Commits, Pull Requests, Issues - mit privaten Repos")))
+             % (W // 2 - 16, ly + 63, t["muted"], esc("So z\u00e4hlt GitHub - mit privaten Repos")))
     o.append('<text x="%d" y="%d" text-anchor="middle" font-size="13" fill="%s">Stand: 31. Dezember 2026</text>'
              % (W // 2, ly + 94, t["muted"]))
     defs.append('<linearGradient id="hc"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
