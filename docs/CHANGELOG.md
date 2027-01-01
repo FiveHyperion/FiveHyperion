@@ -1,12 +1,20 @@
 # CHANGELOG - FiveHyperion
 
-Letzte Aktualisierung: 2026-12-31 13:59
+Letzte Aktualisierung: 2027-01-01 01:05
 
 Aenderungshistorie, neueste oben. Die taeglichen Commits des Workflows
 ("chore: refresh profile stats") stehen hier nicht. Die Eintraege bis
 2026-12-16 sind aus der Git-Geschichte nachgetragen.
 
 ---
+
+## 2027-01-01 01:05 - 2026 Wrapped: Endstand des Jahres
+
+- Was: alle Zahlen nach Mitternacht neu gezaehlt, bis einschliesslich
+  2026-12-31: 3.096 Commits, 11.753 Contributions.
+- Warum: das Jahr ist zu Ende, die Zahlen bleiben jetzt so.
+- Geprueft: Bilder hell und dunkel angesehen; zweimal erzeugt, gleiche
+  Dateien.
 
 ## 2026-12-31 13:59 - 2026 Wrapped: Hinweis auf die Auswahl, neue Zahlen
 
